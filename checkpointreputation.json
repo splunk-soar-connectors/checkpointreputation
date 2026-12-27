@@ -19,7 +19,7 @@
         }
     ],
     "package_name": "phantom_checkpointreputation",
-    "license": "Copyright (c) 2021 Splunk Inc.",
+    "license": "Copyright (c) 2021-2026 Splunk Inc.",
     "python_version": "3",
     "latest_tested_versions": [
         "API v1.0.1 2021-04-23"
