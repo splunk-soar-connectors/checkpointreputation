@@ -18,7 +18,6 @@ import json
 
 
 class CheckpointReputationConnector(BaseConnector):
-
     def __init__(self):
         super(CheckpointReputationConnector, self).__init__()
 
@@ -32,7 +31,7 @@ class CheckpointReputationConnector(BaseConnector):
         return phantom.APP_SUCCESS
 
     def _get_error_message_from_exception(self, e):
-        """ This method is used to get appropriate error messages from the exception.
+        """This method is used to get appropriate error messages from the exception.
         :param e: Exception object
         :return: error message
         """
@@ -56,8 +55,7 @@ class CheckpointReputationConnector(BaseConnector):
             if error_code in consts.ERROR_CODE_MSG:
                 error_text = "Error Message: {0}".format(error_msg)
             else:
-                error_text = "Error Code: {0}. Error Message: {1}".format(
-                    error_code, error_msg)
+                error_text = "Error Code: {0}. Error Message: {1}".format(error_code, error_msg)
         except:
             self.debug_print(consts.PARSE_ERROR_MSG)
             error_text = consts.PARSE_ERROR_MSG
@@ -65,9 +63,7 @@ class CheckpointReputationConnector(BaseConnector):
         return error_text
 
     def finalize(self):
-        state = {
-            consts.STATE_TOKEN: self._token
-        }
+        state = {consts.STATE_TOKEN: self._token}
         self.save_state(state)
 
         return phantom.APP_SUCCESS
@@ -97,16 +93,15 @@ class CheckpointReputationConnector(BaseConnector):
         """
         action_result = self.add_action_result(ActionResult(dict(params)))
         rest_handler = self._reputation_rest_call
-        rest_kwargs = {
-            "endpoint": endpoint,
-            "resource": params[consts.ACTION_PARAM_RESOURCE]
-        }
+        rest_kwargs = {"endpoint": endpoint, "resource": params[consts.ACTION_PARAM_RESOURCE]}
 
         try:
             result = self._token_manager(rest_handler, rest_kwargs)
         except HTTPError as err:
             error = self._get_error_message_from_exception(err)
-            return action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_HTTP}. {error}", response=err.response.text)
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{consts.ERROR_HTTP}. {error}", response=err.response.text
+            )
         except json.JSONDecodeError as err:
             error = self._get_error_message_from_exception(err)
             return action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_JSON}. {error}")
@@ -118,23 +113,19 @@ class CheckpointReputationConnector(BaseConnector):
             return action_result.set_status(phantom.APP_ERROR, f"{consts.ERROR_OTHER}. {error}")
 
         for response in result.get(consts.RESPONSE):
-
             action_result.add_data(response)
 
             response_status = response.get(consts.RESPONSE_STATUS, {})
             response_status_label = response_status.get(
-                consts.RESPONSE_STATUS_LABEL,
-                consts.RESPONSE_STATUS_LABEL_ERROR
+                consts.RESPONSE_STATUS_LABEL, consts.RESPONSE_STATUS_LABEL_ERROR
             )
             response_status_message = response_status.get(
-                consts.RESPONSE_STATUS_MESSAGE,
-                consts.RESPONSE_STATUS_MESSAGE_DEFAULT
+                consts.RESPONSE_STATUS_MESSAGE, consts.RESPONSE_STATUS_MESSAGE_DEFAULT
             )
 
             if response_status_label in consts.RESPONSE_STATUS_LABEL_SUCCESSES:
                 result_message = consts.RESPONSE_STATUS_MESSAGE_SUCCESS.format(
-                    **response,
-                    **response.get(consts.RESPONSE_REPUTATION, {})
+                    **response, **response.get(consts.RESPONSE_REPUTATION, {})
                 )
                 action_result.set_status(phantom.APP_SUCCESS, result_message)
             else:
@@ -174,10 +165,7 @@ class CheckpointReputationConnector(BaseConnector):
 
         full_url = f"{consts.API_BASE_URL}{consts.API_ENDPOINT_AUTH}"
 
-        headers = {
-            "accept": "*/*",
-            "Client-Key": self._api_key
-        }
+        headers = {"accept": "*/*", "Client-Key": self._api_key}
 
         response = requests.get(full_url, headers=headers)
         response.raise_for_status()
@@ -196,12 +184,14 @@ class CheckpointReputationConnector(BaseConnector):
             "accept": "application/json",
             "Content-Type": "application/json",
             "Client-Key": self._api_key,
-            "token": self._token
+            "token": self._token,
         }
         params = {"resource": resource}
         payload = {"request": [{"resource": resource}]}
 
-        response = requests.post(full_url, params=params, headers=headers, json=payload, timeout=(3.05, 10))
+        response = requests.post(
+            full_url, params=params, headers=headers, json=payload, timeout=(3.05, 10)
+        )
         response.raise_for_status()
 
         return response.json()
@@ -222,7 +212,7 @@ class CheckpointReputationConnector(BaseConnector):
         return ret_val
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     """ Code that is executed when run in standalone debug mode
     for .e.g:
     python2.7 ./checkpointreputation_connector.py /tmp/checkpointreputation_test_url_reputation.json
@@ -239,7 +229,7 @@ if __name__ == '__main__':
         # Load the input json file
         in_json = f.read()
         in_json = json.loads(in_json)
-        print(json.dumps(in_json, indent=' ' * 4))
+        print(json.dumps(in_json, indent=" " * 4))
 
         # Create the connector class object
         connector = CheckpointReputationConnector()

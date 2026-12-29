@@ -31,7 +31,9 @@ RESPONSE_STATUS_LABEL_ERROR = "FAILED"
 
 RESPONSE_STATUS_MESSAGE = "message"
 RESPONSE_STATUS_MESSAGE_DEFAULT = "No message"
-RESPONSE_STATUS_MESSAGE_SUCCESS = "Risk: {risk}, Classification: {classification}, Confidence: {confidence}"
+RESPONSE_STATUS_MESSAGE_SUCCESS = (
+    "Risk: {risk}, Classification: {classification}, Confidence: {confidence}"
+)
 
 RESPONSE_REPUTATION = "reputation"
 
@@ -41,5 +43,7 @@ ERROR_JSON = "Failed to decode JSON response"
 ERROR_TIMEOUT = "Rest call timed out. Please try again later"
 ERROR_OTHER = "Unknown error"
 ERROR_CODE_MSG = "Error code unavailable"
-ERROR_MSG_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+ERROR_MSG_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 PARSE_ERROR_MSG = "Unable to parse the error message. Please check the asset configuration and|or action parameters"
