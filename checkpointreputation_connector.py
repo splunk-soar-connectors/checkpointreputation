@@ -4,22 +4,22 @@
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 
 # Phantom imports
-import phantom.app as phantom
-from phantom.base_connector import BaseConnector
-from phantom.action_result import ActionResult
+import json
 import sys
+
+import phantom.app as phantom
+import requests
+from phantom.action_result import ActionResult
+from phantom.base_connector import BaseConnector
+from requests.exceptions import HTTPError, Timeout
 
 # THIS Connector imports
 import checkpointreputation_consts as consts
 
-import requests
-from requests.exceptions import HTTPError, Timeout
-import json
-
 
 class CheckpointReputationConnector(BaseConnector):
     def __init__(self):
-        super(CheckpointReputationConnector, self).__init__()
+        super().__init__()
 
     def initialize(self):
         state = self.load_state()
@@ -53,9 +53,9 @@ class CheckpointReputationConnector(BaseConnector):
 
         try:
             if error_code in consts.ERROR_CODE_MSG:
-                error_text = "Error Message: {0}".format(error_msg)
+                error_text = f"Error Message: {error_msg}"
             else:
-                error_text = "Error Code: {0}. Error Message: {1}".format(error_code, error_msg)
+                error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
             self.debug_print(consts.PARSE_ERROR_MSG)
             error_text = consts.PARSE_ERROR_MSG
